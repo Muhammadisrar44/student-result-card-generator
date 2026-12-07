@@ -33,6 +33,61 @@
       line-height: 1.45;
     }
 
+    .switcher-strip {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .switcher-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .home-link {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .tool-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      background-color: var(--bg-soft);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-purple);
+      border-color: var(--brand-purple);
+      color: #ffffff;
+    }
+
+    .tab-btn.other:hover {
+      border-color: #0f766e;
+      color: #0f766e;
+      background-color: #f0fdfa;
+    }
+
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -200,7 +255,6 @@
       font-weight: 600;
     }
 
-    /* Professional Official Result Card Styling */
     .print-frame {
       background-color: #ffffff;
     }
@@ -526,6 +580,7 @@
         margin: 0 !important;
         padding: 0 !important;
       }
+      .switcher-strip,
       header.topbar,
       .input-panel,
       .preview-heading,
@@ -572,6 +627,16 @@
   </style>
 </head>
 <body>
+  <div class="switcher-strip no-print">
+    <div class="switcher-inner">
+      <a class="home-link" href="../index.html">&larr; Home</a>
+      <div class="tool-tabs">
+        <a class="tab-btn active" href="./index.html">Result Card Generator</a>
+        <a class="tab-btn other" href="../task2_class_analyzer_ui/index.html">Class Analyzer</a>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <header class="topbar">
       <div class="brand-left">

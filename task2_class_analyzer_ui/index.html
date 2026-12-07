@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Analyzer | Free AI-Powered Bootcamp Sahiwal</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --pass-bg: #dcfce7;
+      --pass-text: #15803d;
+      --fail-bg: #fee2e2;
+      --fail-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .switcher-strip {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .switcher-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .home-link {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .tool-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-btn.other:hover {
+      border-color: #4c1d95;
+      color: #4c1d95;
+      background-color: #f5f3ff;
+    }
+
+    .wrapper {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 22px;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      background-color: var(--bg-subtle);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+    }
+
+    .top-header h1 {
+      margin: 3px 0 2px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .top-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .header-meta {
+        text-align: left;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+    }
+
+    .card-sub {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-primary);
+      background-color: #ffffff;
+    }
+
+    input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger-soft {
+      background-color: #fef2f2;
+      color: var(--fail-text);
+      border-color: #fecaca;
+    }
+
+    .alert-err {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--fail-bg);
+      color: var(--fail-text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .roster-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .roster-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .roster-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      background-color: var(--bg-subtle);
+    }
+
+    .remove-btn {
+      padding: 3px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-secondary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      background-color: var(--bg-subtle);
+    }
+
+    .kpi-box small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 18px;
+      margin-top: 3px;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 650px) {
+      .insight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .insight-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg-subtle);
+      font-size: 13px;
+    }
+
+    .insight-panel h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .score-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-pass {
+      background-color: var(--pass-bg);
+      color: var(--pass-text);
+    }
+
+    .pill-fail {
+      background-color: var(--fail-bg);
+      color: var(--fail-text);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 20px 10px;
+    }
+
+    footer.analytics-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    footer a {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @page {
+      size: auto;
+      margin: 10mm;
+    }
+
+    @media print {
+      .no-print,
+      .switcher-strip,
+      .input-col,
+      footer.analytics-footer {
+        display: none !important;
+      }
+      .workspace {
+        display: block;
+      }
+      .card {
+        border: none;
+        padding: 0;
+      }
+      .kpi-box,
+      .insight-panel,
+      .pill,
+      .score-chip {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="switcher-strip no-print">
+    <div class="switcher-inner">
+      <a class="home-link" href="../index.html">&larr; Home</a>
+      <div class="tool-tabs">
+        <a class="tab-btn other" href="../task1_result_card_ui/index.html">Result Card Generator</a>
+        <a class="tab-btn active" href="./index.html">Class Analyzer</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <header class="top-header">
+      <div>
+        <div class="eyebrow">Free AI-Powered Bootcamp Sahiwal</div>
+        <h1>Class Analyzer</h1>
+        <p>List-based statistical analysis, pass/fail counts (&ge; 50), above-average students, and sorted ranking.</p>
+      </div>
+      <div class="header-meta">
+        <div><strong>Instructor:</strong> Sir Muhammad Waleed Shehbaz</div>
+        <div><strong>Student:</strong> Muhammad Israr</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="card input-col">
+        <h2>Add Student Marks</h2>
+        <p class="card-sub">Enter student name and marks (0–100) to populate the class lists.</p>
+
+        <div class="form-group">
+          <label for="studentNameInput">Student Name</label>
+          <input type="text" id="studentNameInput" placeholder="e.g. sana tariq" />
+        </div>
+
+        <div class="form-group">
+          <label for="studentMarkInput">Marks (0 - 100)</label>
+          <input type="number" id="studentMarkInput" placeholder="e.g. 78" />
+        </div>
+
+        <div id="errorMessage" class="alert-err" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" id="addStudentBtn" class="btn-accent">Add Student</button>
+          <button type="button" id="loadSampleBtn" class="btn-outline">Load Sample Class</button>
+          <button type="button" id="clearAllBtn" class="btn-danger-soft">Reset</button>
+        </div>
+
+        <div class="roster-list">
+          <div class="roster-title">Entered Class List (<span id="rosterCount">0</span>)</div>
+          <div id="rosterContainer">
+            <div class="empty-msg" style="padding:10px;">No students added yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="analyticsReport">
+        <h2>Class Performance Summary</h2>
+        <p class="card-sub">Live calculations across all entered students (Pass mark: 50).</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <small>Class Average</small>
+            <strong id="avgValue">0.00</strong>
+            <span id="totalStudentsLabel">0 Students</span>
+          </div>
+          <div class="kpi-box">
+            <small>Highest Score</small>
+            <strong id="highValue">—</strong>
+            <span id="highScorersLabel">Scorer: —</span>
+          </div>
+          <div class="kpi-box">
+            <small>Lowest Score</small>
+            <strong id="lowValue">—</strong>
+            <span id="lowScorersLabel">Scorer: —</span>
+          </div>
+          <div class="kpi-box">
+            <small>Pass / Fail</small>
+            <strong id="passFailValue">0 / 0</strong>
+            <span>Pass &ge; 50 &bull; Fail &lt; 50</span>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="insight-panel">
+            <h3>Students Above Class Average</h3>
+            <div id="aboveAvgList" class="chip-wrap">
+              <span style="color:#64748b;">No data available yet.</span>
+            </div>
+          </div>
+          <div class="insight-panel">
+            <h3>Sorted Marks (Highest to Lowest)</h3>
+            <div id="sortedMarksList" class="chip-wrap">
+              <span style="color:#64748b;">No data available yet.</span>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student Name</th>
+              <th style="text-align:right;">Marks</th>
+              <th style="text-align:right;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTableBody">
+            <tr><td colspan="4" class="empty-msg">Add students or click Load Sample Class to analyze marks.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="actions no-print" style="margin-top:16px;">
+          <button type="button" id="printReportBtn" class="btn-outline" disabled>Print / Save PDF</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="analytics-footer">
+      <div><strong>Muhammad Israr</strong> &bull; <a href="mailto:muhammadisrar0328@gmail.com">muhammadisrar0328@gmail.com</a></div>
+      <div>
+        <a href="https://github.com/muhammadisrar44" target="_blank" rel="noopener noreferrer">github.com/muhammadisrar44</a>
+        &bull;
+        <a href="https://www.muhammadisrar.online" target="_blank" rel="noopener noreferrer">www.muhammadisrar.online</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

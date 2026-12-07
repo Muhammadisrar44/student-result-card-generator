@@ -1,39 +1,54 @@
-# Student Result Card Generator
+# Functions, Strings and Lists Assessment
 
-**Course / Program:** Free AI-Powered Bootcamp Sahiwal (Ministry of IT & Telecom • PSEB • Tech Nation Pakistan)  
 **Instructor:** Sir Muhammad Waleed Shehbaz  
 **Author:** Muhammad Israr  
-**GitHub:** [github.com/muhammadisrar44](https://github.com/muhammadisrar44)  
-**Portfolio:** [www.muhammadisrar.online](https://www.muhammadisrar.online)  
+**GitHub:** [@muhammadisrar44](https://github.com/muhammadisrar44)  
 **Email:** muhammadisrar0328@gmail.com  
+**Portfolio:** [www.muhammadisrar.online](https://www.muhammadisrar.online)  
+**Repository:** [https://github.com/Muhammadisrar44/student-result-card-generator.git](https://github.com/Muhammadisrar44/student-result-card-generator.git)  
 
 ---
 
-## Assignment Objective
+## Overview
 
-Build a **Student Result Card Generator** that captures a student's name, roll number, and marks across five subjects (`0–100`), validates inputs, calculates total marks, percentage, and grade, identifies failed subjects, determines final Pass/Fail status, and renders a clean result card with single-page print/PDF and HTML export support.
+All core requirements of the **Functions, Strings and Lists Assessment** have been completed in two separate Python programs (`result_card_generator.py` and `class_marks_analyzer.py`). In addition to the required command-line programs, extra improvements were built using **HTML, CSS, and JavaScript** so both tools can also be used interactively in the browser with distinct layouts, mobile responsiveness, and anytime tool switching.
 
-## Grading & Pass/Fail Rules
+---
 
-### Grade Scale (Based on Percentage)
-* **90% and above (90–100):** `A+`
-* **80% to 89%:** `A`
-* **70% to 79%:** `B`
-* **60% to 69%:** `C`
-* **50% to 59%:** `D`
-* **Below 50%:** `Fail`
+## Description of Both Programs
 
-### Pass / Fail Conditions
-* **Subject Pass Threshold (`40`):** Any subject with marks below `40` is marked as a failed subject, and the overall result is **Fail** regardless of percentage.
-* **Overall Percentage Threshold (`50%`):** Even if all subjects are `40` or above, an overall percentage below `50%` results in **Fail**.
-* **Pass Requirement:** The student receives **Pass** only when **all subjects are `40` or above** **and** **overall percentage is `50%` or above**.
+### 1. Result Card Generator (`result_card_generator.py`)
+* Asks for the student's name, digits-only roll number, and marks (`0–100`) across 5 subjects.
+* Uses modular functions (`get_valid_marks(subject)`, `calculate_percentage(total, max_total)`, `get_grade(percentage)`, and `format_name(name)`), each with a clear one-line comment explaining what it does.
+* Cleans names using `.strip()` and `.title()`, checks roll numbers with `.isdigit()`, calculates percentage to 2 decimal places, assigns grades (`90+` = `A+`, `80–89` = `A`, `70–79` = `B`, `60–69` = `C`, `50–59` = `D`, below `50` = `Fail`), and marks the student **Fail** if any subject is below `40`.
 
-## Project Structure
+### 2. Class Analyzer (`class_marks_analyzer.py`)
+* Asks for the number of students in the class and validates positive integer input.
+* Stores names in one list and marks in another list using `.append()`, while validating every mark (`0–100`) and re-asking on invalid input.
+* Calculates class average, highest and lowest marks along with who scored them, pass (`>= 50`) and fail (`< 50`) counts, students above the class average, and marks sorted from highest to lowest using functions with one-line comments.
 
-```text
-python-functions-lists-assessment/
-├── result_card_generator.py
-├── README.md
-└── task1_result_card_ui/
-    ├── index.html
-    └── script.js
+---
+
+## Extra Improvements Added (HTML, CSS & JavaScript)
+
+* **Clean Entry Screen & Anytime Switcher (`index.html` + Top Navigation Bar):** Added a clean starting screen with **Result Card Generator** and **Class Analyzer** (with short descriptions of what each tool does) plus a top switcher bar so users can switch between the two tools anytime.
+* **Distinct, Clean UI/UX for Each Tool (`task1_result_card_ui` & `task2_class_analyzer_ui`):** Built separate white-background interfaces tailored to each task—an official result card view for individual students and a class analytics view for whole-class marks.
+* **Interactive JavaScript Logic & Top 3 Students (`script.js`):** Added live input validation, student roster management, sample class loading, full class summary calculations, **Top 3 students** highlight, and print/PDF or HTML export options.
+* **Mobile Responsiveness & CSS Polish (`CSS Grid`, `Flexbox`, `@media` queries):** Fixed box-sizing and responsive breakpoints so both screens adapt cleanly to mobile phones, tablets, and desktop screens.
+
+---
+
+## Python Concepts Used
+
+* **Functions & Control Flow:** `def`, parameters, `return`, `while` validation loops, conditional statements, and f-strings.
+* **Strings:** `.strip()`, `.title()`, `.isdigit()`, and formatted text output.
+* **Lists & Built-in Functions:** List creation, `.append()`, loops, `len()`, `sum()`, `max()`, `min()`, and `sorted()`.
+
+---
+
+## How to Run Both Programs
+
+Run from the project root folder:
+
+```bash
+python result_card_generator.py

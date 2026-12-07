@@ -2,14 +2,238 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./task1_result_card_ui/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Result Card Generator | Free AI-Powered Bootcamp Sahiwal</title>
+  <title>Result Card Generator &amp; Class Analyzer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e2e8f0;
+      backdrop-filter: blur(6px);
+    }
+
+    .top-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .switch-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .switch-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      background-color: #f8fafc;
+    }
+
+    .switch-link.rc:hover {
+      border-color: #4c1d95;
+      color: #4c1d95;
+      background-color: #f5f3ff;
+    }
+
+    .switch-link.ca:hover {
+      border-color: #0f766e;
+      color: #0f766e;
+      background-color: #f0fdfa;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #475569;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 23px;
+      }
+    }
+
+    .tool-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .tool-card.card-rc {
+      border-top: 4px solid #4c1d95;
+    }
+
+    .tool-card.card-ca {
+      border-top: 4px solid #0f766e;
+    }
+
+    .tool-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .open-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .btn-rc {
+      background-color: #4c1d95;
+    }
+
+    .btn-rc:hover {
+      background-color: #2e1065;
+    }
+
+    .btn-ca {
+      background-color: #0f766e;
+    }
+
+    .btn-ca:hover {
+      background-color: #115e59;
+    }
+
+    .foot {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .foot a {
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="./task1_result_card_ui/index.html">Student Result Card Generator</a>...</p>
-  <script>
-    window.location.replace("./task1_result_card_ui/index.html");
-  </script>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="./index.html">Workspace</a>
+      <nav class="switch-nav" aria-label="Switch Tools">
+        <a class="switch-link rc" href="./task1_result_card_ui/index.html">Result Card Generator</a>
+        <a class="switch-link ca" href="./task2_class_analyzer_ui/index.html">Class Analyzer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Choose a Tool</h1>
+      <p>Select Result Card Generator for an individual student result card or Class Analyzer for whole-class marks analysis. You can switch anytime from the top bar.</p>
+    </section>
+
+    <section class="cards-grid">
+      <article class="tool-card card-rc">
+        <div>
+          <h2>Result Card Generator</h2>
+          <p class="tool-desc">Creates a single student's result card with name, roll number, 5 subject marks, grades, pass/fail check (&lt;40 subject fail rule), and print or HTML card download.</p>
+        </div>
+        <a class="open-btn btn-rc" href="./task1_result_card_ui/index.html">Open Result Card Generator</a>
+      </article>
+
+      <article class="tool-card card-ca">
+        <div>
+          <h2>Class Analyzer</h2>
+          <p class="tool-desc">Analyzes a whole class of students and marks to calculate class average, highest and lowest marks with scorers, pass/fail counts (&ge;50), above-average students, and sorted marks.</p>
+        </div>
+        <a class="open-btn btn-ca" href="./task2_class_analyzer_ui/index.html">Open Class Analyzer</a>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <div><strong>Muhammad Israr</strong> &bull; <a href="mailto:muhammadisrar0328@gmail.com">muhammadisrar0328@gmail.com</a></div>
+      <div>
+        <a href="https://github.com/muhammadisrar44" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+        <a href="https://www.muhammadisrar.online" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
